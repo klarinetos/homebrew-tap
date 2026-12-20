@@ -1,0 +1,46 @@
+name: update
+
+# Checks once a day for a new pcl-lang release, updates the formula, and
+# installs it the way a user would.
+on:
+  push:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regenerate the formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash update.sh
+
+      - name: Commit it if it changed
+        run: |
+          git add Formula
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -m "Update pclc"
+          git push
+
+  test:
+    needs: update
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: brew install, then brew test
+        run: |
+          [ "$RUNNER_OS" = Linux ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install klarinetos/tap/pclc
+          brew test klarinetos/tap/pclc
