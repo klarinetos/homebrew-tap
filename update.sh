@@ -15,6 +15,7 @@ sha() {
   echo "$hash"
 }
 mac=$(sha macos-arm64)
+mac_intel=$(sha macos-x86_64)
 linux_x86=$(sha linux-x86_64)
 linux_arm=$(sha linux-arm64)
 base=https://github.com/$repo/releases/download/$tag
@@ -29,9 +30,14 @@ class Pclc < Formula
   license "MIT"
 
   on_macos do
-    depends_on arch: :arm64
-    url "$base/pcl-lang-macos-arm64.tar.gz"
-    sha256 "$mac"
+    on_arm do
+      url "$base/pcl-lang-macos-arm64.tar.gz"
+      sha256 "$mac"
+    end
+    on_intel do
+      url "$base/pcl-lang-macos-x86_64.tar.gz"
+      sha256 "$mac_intel"
+    end
   end
 
   on_linux do

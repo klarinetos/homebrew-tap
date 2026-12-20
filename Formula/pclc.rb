@@ -6,19 +6,24 @@ class Pclc < Formula
   license "MIT"
 
   on_macos do
-    depends_on arch: :arm64
-    url "https://github.com/klarinetos/pcl-lang/releases/download/v0.1.0/pcl-lang-macos-arm64.tar.gz"
-    sha256 "4e0802f5635f219f352224d00c0cf4c952467e481f08bf397e7e4a08ed063a9f"
+    on_arm do
+      url "https://github.com/klarinetos/pcl-lang/releases/download/v0.1.0/pcl-lang-macos-arm64.tar.gz"
+      sha256 "e4713db3e04aba45d9c6f477ea19534cef42cc8af5ef6943411eda0c9653a4f0"
+    end
+    on_intel do
+      url "https://github.com/klarinetos/pcl-lang/releases/download/v0.1.0/pcl-lang-macos-x86_64.tar.gz"
+      sha256 "cfe8841664ec7245724ef9344b5bfc346f5804286720b2a6c78eecfae42d92fe"
+    end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/klarinetos/pcl-lang/releases/download/v0.1.0/pcl-lang-linux-x86_64.tar.gz"
-      sha256 "298e495681a86e069e11855174044ffd57ffbf542f98bf2ff8c6e353c7927fac"
+      sha256 "c284adf430c9692ad4640f93395e73a6d51fe16e96dd9e9dcfeb95ef02d8014d"
     end
     on_arm do
       url "https://github.com/klarinetos/pcl-lang/releases/download/v0.1.0/pcl-lang-linux-arm64.tar.gz"
-      sha256 "cf3c34621b49251895341a25e9a4af75555e567509c3708d8f0de9a7450e24aa"
+      sha256 "2ab75b3e7500f6ccfee0df4e3e19626a2627ddc43c70a90027b88738a795d8c8"
     end
   end
 
