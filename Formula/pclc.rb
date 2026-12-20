@@ -8,17 +8,17 @@ class Pclc < Formula
   on_macos do
     depends_on arch: :arm64
     url "https://github.com/klarinetos/pcl-lang/releases/download/v0.1.0/pcl-lang-macos-arm64.tar.gz"
-    sha256 "a0c8085b65c8fe86f854193ff7a0b837bbfb3d1b3837cd22ccaf8795191f149c"
+    sha256 "4e0802f5635f219f352224d00c0cf4c952467e481f08bf397e7e4a08ed063a9f"
   end
 
   on_linux do
     on_intel do
       url "https://github.com/klarinetos/pcl-lang/releases/download/v0.1.0/pcl-lang-linux-x86_64.tar.gz"
-      sha256 "e82274cd83bd0a9ac487631a9700ccb77bd4f55d4a1183b578830b0c9e297e77"
+      sha256 "298e495681a86e069e11855174044ffd57ffbf542f98bf2ff8c6e353c7927fac"
     end
     on_arm do
       url "https://github.com/klarinetos/pcl-lang/releases/download/v0.1.0/pcl-lang-linux-arm64.tar.gz"
-      sha256 "f5ba8b5bc26b2b68ef8da1fa330c481c95ab37d8e0349adc29794fd47d7af044"
+      sha256 "cf3c34621b49251895341a25e9a4af75555e567509c3708d8f0de9a7450e24aa"
     end
   end
 
